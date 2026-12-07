@@ -1,0 +1,21 @@
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+   match /users/{userId}/progress_v2/{questionId} {
+     function owner() { return request.auth != null && request.auth.uid == userId; }
+     function valid() {
+       return questionId.matches('^[0-9]{4}-Q[0-9]{3}$')
+         && request.resource.data.keys().hasOnly(['result','lastChoice','resultAt','bookmarked','bookmarkAt'])
+         && (!('result' in request.resource.data) || request.resource.data.result in ['correct','wrong',''])
+         && (!('lastChoice' in request.resource.data) || (request.resource.data.lastChoice is list && request.resource.data.lastChoice.size() <= 5))
+         && (!('bookmarked' in request.resource.data) || request.resource.data.bookmarked is bool)
+         && (!('resultAt' in request.resource.data) || (request.resource.data.resultAt is number && request.resource.data.resultAt >= 0))
+         && (!('bookmarkAt' in request.resource.data) || (request.resource.data.bookmarkAt is number && request.resource.data.bookmarkAt >= 0));
+     }
+     allow get, list: if owner();
+     allow create, update: if owner() && valid();
+     allow delete: if owner();
+   }
+   match /{document=**} { allow read, write: if false; }
+ }
+}

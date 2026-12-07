@@ -1,0 +1,26 @@
+/* Small, collapsible daily study panel; question canvas remains unchanged. */
+#dailyStudy{border:1px solid var(--line,#dce5ee);border-radius:10px;background:#fff;margin:0 0 8px;overflow:hidden}
+#dailyStudy>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;padding:8px 12px;color:#185b7a;font-size:14px;font-weight:750;min-height:40px}
+#dailyStudy>summary::-webkit-details-marker{display:none}
+#dailyStudy>summary::after{content:'＋';margin-left:auto;color:#64748b}
+#dailyStudy[open]>summary::after{content:'−'}
+#dailyStudy .daily-body{padding:0 12px 12px;display:grid;gap:9px;font-size:14px}
+#dailyStudy .daily-goal{margin:0;font-size:18px;font-weight:750}
+#dailyStudy progress{width:100%;height:12px;accent-color:#157454}
+#dailyStudy .daily-actions{display:flex;flex-wrap:wrap;gap:6px}
+#dailyStudy button,#dailyStudy a.daily-link{min-height:42px;padding:7px 10px;font-size:13px}
+#dailyStudy a.daily-link{color:#185b7a;border:1px solid #a9becc;border-radius:8px;text-decoration:none;display:inline-flex;align-items:center}
+#dailyStudy .daily-calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+#dailyStudy .daily-day{padding:6px 1px;font-size:11px;min-height:35px;color:#64748b;white-space:nowrap}
+#dailyStudy .daily-day.has-study{background:#e7f4ed;color:#17694b;border-color:#a1cbb9}
+#dailyStudy .daily-day.selected{outline:2px solid #185b7a;outline-offset:-2px}
+#dailyStudy .daily-records{max-height:180px;overflow:auto}
+#dailyStudy .daily-record{display:block;text-align:left;width:100%;border:0;border-bottom:1px solid var(--line,#ddd);border-radius:0}
+#dailyStudy .daily-label{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#dailyStudy input[type=date],#dailyStudy input[type=number]{max-width:170px;border:1px solid #b9cad7;border-radius:7px;padding:7px;font:inherit;min-height:38px}
+#dailyStudy input[type=number]{width:70px}
+#dailyStudy textarea{width:100%;min-height:130px;border:1px solid #b9cad7;border-radius:7px;font-size:13px}
+#dailyStudy [hidden]{display:none!important}
+#dailyStudy .daily-note{font-size:12px;color:#64748b;margin:0;overflow-wrap:anywhere}
+#dailyStudy .daily-section{border-top:1px solid var(--line,#dce5ee);padding-top:8px}
+@media(min-width:700px){#dailyStudy .daily-calendar{grid-template-columns:repeat(14,minmax(0,1fr))}}
