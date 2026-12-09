@@ -24,3 +24,13 @@
 #dailyStudy .daily-note{font-size:12px;color:#64748b;margin:0;overflow-wrap:anywhere}
 #dailyStudy .daily-section{border-top:1px solid var(--line,#dce5ee);padding-top:8px}
 @media(min-width:700px){#dailyStudy .daily-calendar{grid-template-columns:repeat(14,minmax(0,1fr))}}
+
+/* Question navigation: show both ends at all viewport widths. */
+#problem .problemTopNav{display:flex;align-items:center;justify-content:flex-end;gap:8px;max-width:100%}
+#problem .problemTopNav button{min-height:44px;font-size:15px;padding:9px 12px;white-space:nowrap}
+main > .footerNav{display:flex}
+@media(max-width:699px){
+  #problem .questionTopRow .pills{flex:1 1 100%}
+  #problem .problemTopNav{flex:1 1 100%;margin-left:0}
+  #problem .problemTopNav button{flex:1 1 0;min-width:0}
+}
