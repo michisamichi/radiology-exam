@@ -177,6 +177,34 @@
     }
     return a;
   }
+  function renderDailyChart(doc, list, state, today, selected, onSelect) {
+    const previous=list.querySelector('.daily-chart-scroll');
+    const scroll=previous&&previous.clientWidth>0?previous.scrollLeft:null;
+    const days=Array.from({length:14},(_,i)=>{
+      const day=addDays(today,i-13);return {day,total:stats(state,day).total};
+    });
+    const max=Math.max(1,...days.map(x=>x.total));
+    const make=(tag,cls,content)=>{const e=doc.createElement(tag);e.className=cls;if(content!==undefined)e.textContent=content;return e;};
+    list.replaceChildren();
+    const heading=make('div','daily-chart-heading','日別の学習数（直近14日）');
+    const viewport=make('div','daily-chart-scroll');
+    const columns=make('div','daily-chart-columns');
+    for(const {day,total} of days){
+      const b=make('button','daily-chart-day'+(day===selected?' selected':'')+(day===today?' today':''));
+      b.type='button';b.setAttribute('aria-label',day+' '+total+'問');b.setAttribute('aria-pressed',String(day===selected));
+      const plot=make('span','daily-chart-plot');
+      const count=make('span','daily-chart-count',String(total));
+      const bar=make('span','daily-chart-bar');
+      bar.style.height=(total/max*92)+'px';
+      bar.setAttribute('aria-hidden','true');
+      plot.append(count,bar);
+      b.append(plot,make('span','daily-chart-date',day.slice(5).replace('-','/')));
+      b.onclick=()=>onSelect(day);columns.append(b);
+    }
+    viewport.append(columns);
+    list.append(heading,viewport,make('p','daily-note','同じ日は同じ問題を1問として集計。棒をタップするとその日の問題を表示します。'));
+    viewport.scrollLeft=scroll===null?viewport.scrollWidth:scroll;
+  }
   function init(w){
     const bridge=w.RADIOLOGY_DAILY_BRIDGE, doc=w.document;
     if(!bridge||!doc.getElementById('dailyStudy'))return;
@@ -202,10 +230,7 @@
       text('dailyCoverage','一度以上の学習：'+completed+' / '+qList.length+'問');
       $('dailyStartNew').disabled=!pool.unseen.length;$('dailyStartReview').disabled=!pool.review.length;
       $('dailyNewGoal').value=n;$('dailyReviewGoal').value=r;
-      const list=$('dailyCalendar');list.replaceChildren();
-      for(let i=13;i>=0;i--){
-        const d=addDays(today,-i),st=stats(state,d),b=doc.createElement('button');b.type='button';b.className='daily-day'+(st.total?' has-study':'')+(d===selected?' selected':'');b.setAttribute('aria-label',d+' '+st.total+'問');b.setAttribute('aria-pressed',String(d===selected));b.textContent=d.slice(5).replace('-','/')+' '+(st.total||'・');b.onclick=()=>{selected=d;render();};list.append(b);
-      }
+      renderDailyChart(doc,$('dailyCalendar'),state,today,selected,d=>{selected=d;render();});
       $('dailyDate').max=today;$('dailyDate').value=selected;
       const rs=Object.values(state.days[selected]||{}).sort((a,b)=>Number(b.hadWrong)-Number(a.hadWrong)||a.firstAt-b.firstAt);
       text('dailySelectedStats',selected+'：'+rs.length+'問（誤答経験 '+rs.filter(x=>x.hadWrong).length+'問）');
@@ -289,5 +314,5 @@
     w.addEventListener('pagehide',()=>{w.clearInterval(timer);if(speaking)stop();});
     updateSnapshot();
   }
-  return {KEY,dayOf,addDays,clean,record,syncSnapshots,histories,stats,streak,dueDate,pools,report,spoken,mergeStates,init};
+  return {KEY,dayOf,addDays,clean,record,syncSnapshots,histories,stats,streak,dueDate,pools,report,spoken,mergeStates,renderDailyChart,init};
 });
