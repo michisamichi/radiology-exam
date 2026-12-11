@@ -1,5 +1,5 @@
 /* Offline-first service worker. No question-answer data or login secrets are sent anywhere. */
-const CACHE='radiology-pwa-v2026-12-09-top-bottom-nav-2139';
+const CACHE='radiology-pwa-v2026-12-11-daily-bar-chart-2139';
 const ASSETS=['./','./index.html','./manifest.webmanifest','./firebase-config.js','./sync.js','./daily-study.js','./daily-study.css','./icons/icon-192.png','./icons/icon-512.png','./icons/apple-touch-icon-180.png','./icons/favicon-64.png',...["./assets/2014/2014_Q001_figure.png","./assets/2014/2014_Q004_figure.png","./assets/2014/2014_Q095_figure.png","./assets/2015/2015_Q066_prostate_MRI.png","./assets/2016/Q051_original.png","./assets/2016/Q057_original.png","./assets/2016/Q086_original.png","./assets/2018/2018-Q007.png","./assets/2019/exam_2019_q025.png","./assets/2020/Q076_graph.png","./assets/2022/Q098_X線管_原本図.png"]];
 self.addEventListener('install',event=>{
  event.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()));
