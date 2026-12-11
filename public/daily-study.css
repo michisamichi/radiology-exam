@@ -34,3 +34,18 @@ main > .footerNav{display:flex}
   #problem .problemTopNav{flex:1 1 100%;margin-left:0}
   #problem .problemTopNav button{flex:1 1 0;min-width:0}
 }
+
+/* Daily question-count chart: fixed baseline, responsive scroll, native accessible buttons. */
+#dailyStudy #dailyCalendar{display:block;min-width:0;padding:9px 0 4px}
+#dailyStudy .daily-chart-heading{font-size:14px;font-weight:750;margin-bottom:4px}
+#dailyStudy .daily-chart-scroll{overflow-x:auto;overscroll-behavior-inline:contain;padding:3px 2px 7px}
+#dailyStudy .daily-chart-columns{display:grid;grid-template-columns:repeat(14,minmax(34px,1fr));gap:3px;min-width:515px}
+#dailyStudy button.daily-chart-day{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;width:100%;min-width:0;min-height:0;padding:3px 0 4px;border:1px solid transparent;border-radius:6px;background:transparent;color:var(--fg,#17283d);font:inherit;box-shadow:none;gap:4px}
+#dailyStudy button.daily-chart-day.selected{border-color:#185b7a;background:#e8f3f8}
+#dailyStudy button.daily-chart-day:focus-visible{outline:2px solid #185b7a;outline-offset:-2px}
+#dailyStudy .daily-chart-plot{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;width:100%;height:116px;border-bottom:1px solid var(--line,#dce5ee);gap:2px}
+#dailyStudy .daily-chart-count{font-size:11px;font-weight:700;line-height:16px;font-variant-numeric:tabular-nums}
+#dailyStudy .daily-chart-bar{display:block;flex-shrink:0;width:62%;max-width:38px;border-radius:4px 4px 0 0;background:#73a8bd}
+#dailyStudy .daily-chart-day.today .daily-chart-bar,#dailyStudy .daily-chart-day.selected .daily-chart-bar{background:#185b7a}
+#dailyStudy .daily-chart-date{font-size:10px;line-height:16px;white-space:nowrap;color:var(--muted,#64748b)}
+#dailyStudy .daily-chart-day.today .daily-chart-date{color:#185b7a;font-weight:750}
